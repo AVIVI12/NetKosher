@@ -2,6 +2,7 @@ package com.netkosher.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.util.Log
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 
@@ -27,6 +28,7 @@ class PrefsManager(context: Context) {
         )
     } catch (e: Exception) {
         // Fallback to plain prefs on devices where EncryptedSharedPreferences fails
+        Log.w("PrefsManager", "EncryptedSharedPreferences unavailable, falling back to plain SharedPreferences: ${e.message}")
         plainPrefs
     }
 

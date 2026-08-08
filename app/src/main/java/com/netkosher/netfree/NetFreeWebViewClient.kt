@@ -12,6 +12,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayInputStream
@@ -110,10 +111,34 @@ class NetFreeWebViewClient(
     }
 
     private fun createBlockedResponse(): WebResourceResponse {
+        val lang = prefs.language ?: "he"
+        val message = if (lang.startsWith("he")) {
+            """
+            <html>
+              <head><meta charset="utf-8"/></head>
+              <body style="direction:rtl;font-family: sans-serif;">
+                <h1>הגלישה נחסמה</h1>
+                <p>על מנת לגלוש יש לחבר את המכשיר לרשת NetFree מסוננת.</p>
+                <p><button onclick="location.reload()">נסה שוב</button></p>
+              </body>
+            </html>
+            """.trimIndent()
+        } else {
+            """
+            <html>
+              <head><meta charset="utf-8"/></head>
+              <body style="font-family: sans-serif;">
+                <h1>Browsing blocked</h1>
+                <p>Connect to a NetFree-filtered network to browse.</p>
+                <p><button onclick="location.reload()">Try again</button></p>
+              </body>
+            </html>
+            """.trimIndent()
+        }
         return WebResourceResponse(
-            "text/plain",
+            "text/html",
             "UTF-8",
-            ByteArrayInputStream(ByteArray(0))
+            ByteArrayInputStream(message.toByteArray(Charsets.UTF_8))
         )
     }
 
@@ -137,17 +162,27 @@ class NetFreeWebViewClient(
     }
 
     override fun onReceivedSslError(view: WebView?, handler: SslErrorHandler?, error: SslError?) {
-        if (isNetFree) {
-            Log.i(TAG, "SSL error while on NetFree — proceeding (CA interception expected)")
-            handler?.proceed()
-        } else {
-            Log.w(TAG, "SSL error while NOT on NetFree — blocking")
+        if (error == null) {
+            handler?.cancel()
+            return
+        }
+        try {
+            val allow = checker.shouldAllowSslError(error, prefs)
+            if (allow) {
+                Log.i(TAG, "SSL error allowed by NetFree policy, proceeding")
+                handler?.proceed()
+            } else {
+                Log.w(TAG, "SSL error blocked")
+                handler?.cancel()
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "Error while handling SSL error: ${e.message}")
             handler?.cancel()
         }
     }
 
     fun destroy() {
         pendingCheckJob?.cancel()
-        scope.coroutineContext[Job]?.cancel()
+        scope.cancel()
     }
 }

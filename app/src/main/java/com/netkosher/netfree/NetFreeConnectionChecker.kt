@@ -58,16 +58,24 @@ class NetFreeConnectionChecker(private val prefs: PrefsManager) {
      * Synchronously check the connection. Call from a background thread.
      */
     fun check(): Result {
+        var hadErrors = 0
         for (url in PROBE_URLS) {
             try {
                 val result = probeUrl(url)
                 if (result is Result.Allowed) return result
+                if (result is Result.Error) hadErrors++
             } catch (e: Exception) {
                 Log.w(TAG, "Probe to $url failed: ${e.message}")
+                hadErrors++
             }
         }
-        // If all probes failed, default to blocked (fail-closed)
-        return Result.Blocked
+        // If all probes failed due to errors, return Error (distinguish from 'not NetFree')
+        return if (hadErrors == PROBE_URLS.size) {
+            Result.Error("All probes failed")
+        } else {
+            // If probes ran but none matched NetFree, fail-closed: blocked
+            Result.Blocked
+        }
     }
 
     /**
@@ -95,10 +103,13 @@ class NetFreeConnectionChecker(private val prefs: PrefsManager) {
 
         val port = if (javaUrl.port > 0) javaUrl.port else 443
         val socket = factory.createSocket() as SSLSocket
-        socket.soTimeout = PROBE_TIMEOUT_MS
-        socket.connect(java.net.InetSocketAddress(javaUrl.host, port), PROBE_TIMEOUT_MS)
-        socket.startHandshake()
-        socket.close()
+        try {
+            socket.soTimeout = PROBE_TIMEOUT_MS
+            socket.connect(java.net.InetSocketAddress(javaUrl.host, port), PROBE_TIMEOUT_MS)
+            socket.startHandshake()
+        } finally {
+            try { socket.close() } catch (_: Exception) { }
+        }
 
         if (chainHolder.isEmpty()) {
             return Result.Error("No certificates received from $url")
@@ -150,12 +161,12 @@ class NetFreeConnectionChecker(private val prefs: PrefsManager) {
         return try {
             val bundleMethod = SslCertificate::class.java.getDeclaredMethod("getBundle")
             bundleMethod.isAccessible = true
-            val bundle = bundleMethod.invoke(sslCert) as android.os.Bundle
+            val bundle = bundleMethod.invoke(sslCert) as? android.os.Bundle ?: return null
             val rawCert = bundle.getByteArray("x509-certificate") ?: return null
             val cf = CertificateFactory.getInstance("X.509")
             cf.generateCertificate(rawCert.inputStream()) as X509Certificate
-        } catch (e: Exception) {
-            Log.w(TAG, "Could not extract X509 from SslCertificate: ${e.message}")
+        } catch (t: Throwable) {
+            Log.w(TAG, "Could not extract X509 from SslCertificate: ${t.message}")
             null
         }
     }
