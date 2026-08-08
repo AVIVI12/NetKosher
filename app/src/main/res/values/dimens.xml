@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="indicator_dot_size">8dp</dimen>
+    <dimen name="indicator_dot_margin">4dp</dimen>
+    <dimen name="toolbar_height">56dp</dimen>
+    <dimen name="url_bar_height">44dp</dimen>
+    <dimen name="card_radius">16dp</dimen>
+    <dimen name="card_radius_small">12dp</dimen>
+    <dimen name="card_radius_large">24dp</dimen>
+    <dimen name="button_radius">12dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="icon_size_large">48dp</dimen>
+    <dimen name="shield_icon_size">96dp</dimen>
+    <dimen name="padding_small">8dp</dimen>
+    <dimen name="padding_medium">16dp</dimen>
+    <dimen name="padding_large">24dp</dimen>
+    <dimen name="padding_xlarge">32dp</dimen>
+    <dimen name="text_title">24sp</dimen>
+    <dimen name="text_subtitle">16sp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="card_elevation">2dp</dimen>
+</resources>

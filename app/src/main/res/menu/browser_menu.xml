@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_new_tab"
+        android:title="@string/menu_new_tab" />
+    <item
+        android:id="@+id/action_tabs"
+        android:title="@string/menu_tabs" />
+    <item
+        android:id="@+id/action_history"
+        android:title="@string/menu_history" />
+    <item
+        android:id="@+id/action_downloads"
+        android:title="@string/menu_downloads" />
+    <item
+        android:id="@+id/action_private_mode"
+        android:title="@string/menu_private_mode"
+        android:checkable="true" />
+    <item
+        android:id="@+id/action_desktop_mode"
+        android:title="@string/menu_desktop_mode"
+        android:checkable="true" />
+    <item
+        android:id="@+id/action_language"
+        android:title="@string/menu_language" />
+    <item
+        android:id="@+id/action_settings"
+        android:title="@string/menu_settings" />
+    <item
+        android:id="@+id/action_about"
+        android:title="@string/menu_about" />
+</menu>

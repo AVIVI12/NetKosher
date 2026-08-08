@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">NetKosher</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">ברוכים הבאים צו NetKosher</string>
+    <string name="onboarding_welcome_subtitle">א זיכערער בלעטערער פֿאַר נעטפֿריי פֿילטערדער אינטערנעט</string>
+    <string name="onboarding_terms_title">תנאים פון ניצוך</string>
+    <string name="onboarding_terms_text">דער אַנטוויקלער איז נישט פאַראַנטוואָרטלעך פֿאַר קיין רוחניותדיקע אָדער טעכנישע שאַדן. דער באַניצער איז פאַראַנטוואָרטלעך פֿאַר זיך און זיינע איינשטעלונגען.\n\nדי אַפּ דעטעקטירט צי דאָס בלעטערן גייט דורך די פֿילטערדע נעטפֿריי נעץ. אויב נישט — בלעטערן וועט ווערן געבלאָקט.</string>
+    <string name="onboarding_terms_accept">איך מסכים</string>
+    <string name="onboarding_language_title">שפּראַך אויסוואַל</string>
+    <string name="onboarding_language_subtitle">ווייל דיין פּרעפֿערירטע שפּראַך</string>
+    <string name="onboarding_default_title">סעט אַלס דעפֿאָלט בלעטערער</string>
+    <string name="onboarding_default_text">כּדי NetKosher זאָל עפֿענען לינקס אויטאָמאַטיש, סעט עס אַלס דעפֿאָלט בלעטערער אין סיסטעם איינשטעלונגען.</string>
+    <string name="onboarding_default_button">סעט אַלס דעפֿאָלט</string>
+    <string name="onboarding_done_title">אַלץ גרייט!</string>
+    <string name="onboarding_done_text">NetKosher איז גרייט צו ניצן. איר קענט אָנהייבן בלעטערן זיכער.</string>
+
+    <!-- Navigation -->
+    <string name="next">ווייטער</string>
+    <string name="back">צוריק</string>
+    <string name="finish">ענדיקן</string>
+    <string name="save">היט</string>
+    <string name="cancel">בטל</string>
+
+    <!-- Browser -->
+    <string name="url_hint">זוך אָדער אַדרעס</string>
+    <string name="menu_new_tab">נייע טאַב</string>
+    <string name="menu_history">היסטאָריע</string>
+    <string name="menu_downloads">אראַפּלאָדן</string>
+    <string name="menu_private_mode">פּריוואַט מאָדוס</string>
+    <string name="menu_desktop_mode">דעסקטאָפּ מאָדוס</string>
+    <string name="menu_language">שפּראַך</string>
+    <string name="menu_settings">איינשטעלונגען</string>
+    <string name="menu_about">וועגן</string>
+
+    <!-- Blocked screen -->
+    <string name="blocked_title">בלעטערן נישט מעגלעך</string>
+    <string name="blocked_message">ביטע פֿאַרבינד צו די פֿילטערדע נעטפֿריי נעץ</string>
+    <string name="blocked_retry">פּרואוו נאָך אַמאָל</string>
+    <string name="blocked_change_language">שפּראַך טוישן</string>
+    <string name="blocked_checking">קאָנטראָליר פֿאַרבינדונג…</string>
+
+    <!-- Language settings -->
+    <string name="language_settings_title">שפּראַך איינשטעלונגען</string>
+    <string name="language_hebrew">עברית</string>
+    <string name="language_yiddish">ייִדיש</string>
+    <string name="language_english">English</string>
+    <string name="language_saved">שפּראַך געהיטן: %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">איינשטעלונגען</string>
+    <string name="settings_desktop_mode">דעסקטאָפּ מאָדוס</string>
+    <string name="settings_private_mode">פּריוואַט בלעטערן מאָדוס</string>
+    <string name="settings_tls_optin">פֿאַרגעכאַפּטע TLS ינספּעקציע אָפּציע</string>
+    <string name="settings_tls_optin_desc">געב אַוועק פֿאַרגעכאַפּטע נעטפֿריי סערטיפֿיקאַט דעטעקציע</string>
+    <string name="settings_language">שפּראַך</string>
+    <string name="settings_history">היסטאָריע</string>
+    <string name="settings_downloads">אראַפּלאָדן</string>
+    <string name="settings_about">וועגן די אַפּ</string>
+    <string name="settings_privacy">פּריוואַטהייט פּאָליסי</string>
+
+    <!-- History -->
+    <string name="history_title">היסטאָריע</string>
+    <string name="history_clear">רייניק היסטאָריע</string>
+    <string name="history_empty">קיין היסטאָריע נישט</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">אראַפּלאָדן</string>
+    <string name="downloads_empty">קיין אראַפּלאָדן נישט</string>
+    <string name="download_complete">אראַפּלאָד געענדיקט: %1$s</string>
+    <string name="download_failed">אראַפּלאָד נישט געקענט</string>
+
+    <!-- About -->
+    <string name="about_title">וועגן</string>
+    <string name="about_description">NetKosher איז א זיכערער בלעטערער וואָס דעטעקטירט נעטפֿריי נעצן און לאָזט בלויז בלעטערן דורך פֿילטערדע אינטערנעט. די אַפּ מאָניטאָרט נישט קיין פֿאַרשליסלטע טראַפֿיק אינהאַלט.</string>
+    <string name="version_format">ווערסיע %1$s</string>
+
+    <!-- Privacy Policy -->
+    <string name="privacy_title">פּריוואַטהייט פּאָליסי</string>
+    <string name="privacy_accept">איך מסכים</string>
+    <string name="privacy_text">NetKosher רעספּעקטירט דיין פּריוואַטהייט.\n\nדי אַפּ קאָנטראָלירט די SSL/TLS סערטיפֿיקאַט פון די נעץ צו דעטעקטירן צי בלעטערן גייט דורך נעטפֿריי. די קאָנטראָל ווערט געטאָן דורך עקזאַמינירן סערטיפֿיקאַט דאַטן (subject/issuer) בלויז, אָן דעשיפֿרירן אָדער מאָניטאָרירן פֿאַרשליסלטע טראַפֿיק אינהאַלט.\n\nדי אַפּ זאַמלט נישט, היט נישט, אָדער טראַנסמיטירט נישט קיין פּערזענלעכע אינפֿאָרמאַציע צו דריטע פּאַרטייען.\n\nדער באַניצער קען וויילן צו געבן אַוועק פֿאַרגעכאַפּטע TLS דעטעקציע (opt-in) אין איינשטעלונגען.</string>
+</resources>

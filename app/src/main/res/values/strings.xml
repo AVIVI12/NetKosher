@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">NetKosher</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">ברוכים הבאים ל-NetKosher</string>
+    <string name="onboarding_welcome_subtitle">דפדפן מאובטח לגלישה ברשת נטפרי</string>
+    <string name="onboarding_terms_title">תנאי שימוש</string>
+    <string name="onboarding_terms_text">המפתח אינו אחראי לשום נזק רוחני או טכני. המשתמש אחראי על עצמו ועל הגדרותיו.\n\nהאפליקציה מזהה אם הגלישה מתבצעת דרך רשת נטפרי המסוננת. אם לא — הגלישה תיחסם.</string>
+    <string name="onboarding_terms_checkbox">קראתי את כל התנאים</string>
+    <string name="onboarding_terms_accept">אני מסכים/ה</string>
+    <string name="onboarding_language_title">בחירת שפה</string>
+    <string name="onboarding_language_subtitle">בחר את השפה המועדפת עליך</string>
+    <string name="onboarding_default_title">הגדר כדפדפן ברירת מחדל</string>
+    <string name="onboarding_default_text">כדי ש-NetKosher יפתח קישורים אוטומטית, הגדר אותו כדפדפן ברירת המחדל בהגדרות המערכת.</string>
+    <string name="onboarding_default_button">הגדר כברירת מחדל</string>
+    <string name="onboarding_done_title">הכל מוכן!</string>
+    <string name="onboarding_done_text">NetKosher מוכן לשימוש. ניתן להתחיל לגלות בצורה מאובטחת.</string>
+
+    <!-- Navigation -->
+    <string name="next">הבא</string>
+    <string name="back">חזור</string>
+    <string name="finish">סיום</string>
+    <string name="save">שמור</string>
+    <string name="cancel">ביטול</string>
+
+    <!-- Browser -->
+    <string name="url_hint">חיפוש או כתובת</string>
+    <string name="menu_new_tab">כרטיסייה חדשה</string>
+    <string name="menu_history">היסטוריה</string>
+    <string name="menu_downloads">הורדות</string>
+    <string name="menu_private_mode">מצב גלישה פרטית</string>
+    <string name="menu_desktop_mode">מצב מחשב</string>
+    <string name="menu_language">שפה</string>
+    <string name="menu_settings">הגדרות</string>
+    <string name="menu_about">אודות</string>
+    <string name="menu_tabs">חלונות</string>
+
+    <!-- Tabs -->
+    <string name="tabs_title">חלונות</string>
+    <string name="tabs_empty">אין חלונות פתוחים</string>
+    <string name="tabs_close">סגור חלון</string>
+    <string name="exit_mode">יציאה</string>
+    <string name="private_mode_active">מצב גלישה פרטית פעיל</string>
+    <string name="desktop_mode_active">מצב מחשב פעיל</string>
+
+    <!-- Blocked screen -->
+    <string name="blocked_title">הגלישה אינה אפשרית</string>
+    <string name="blocked_message">אנא התחבר לרשת המסוננת על ידי נטפרי</string>
+    <string name="blocked_retry">בדוק שוב</string>
+    <string name="blocked_change_language">שינוי שפה</string>
+    <string name="blocked_checking">בודק חיבור…</string>
+
+    <!-- Language settings -->
+    <string name="language_settings_title">הגדרות שפה</string>
+    <string name="language_hebrew">עברית</string>
+    <string name="language_yiddish">אידיש</string>
+    <string name="language_english">English</string>
+    <string name="language_saved">השפה נשמרה: %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">הגדרות</string>
+    <string name="settings_desktop_mode">מצב מחשב</string>
+    <string name="settings_private_mode">מצב גלישה פרטית</string>
+    <string name="settings_tls_optin">הסכמה לבדיקת TLS מתקדמת</string>
+    <string name="settings_tls_optin_desc">אפשר זיהוי מתקדם של תעודות נטפרי</string>
+    <string name="settings_language">שפה</string>
+    <string name="settings_history">היסטוריה</string>
+    <string name="settings_downloads">הורדות</string>
+    <string name="settings_about">אודות האפליקציה</string>
+    <string name="settings_privacy">מדיניות פרטיות</string>
+
+    <!-- History -->
+    <string name="history_title">היסטוריה</string>
+    <string name="history_clear">נקה היסטוריה</string>
+    <string name="history_empty">אין היסטוריה</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">הורדות</string>
+    <string name="downloads_empty">אין הורדות</string>
+    <string name="download_complete">ההורדה הושלמה: %1$s</string>
+    <string name="download_failed">ההורדה נכשלה</string>
+
+    <!-- About -->
+    <string name="about_title">אודות</string>
+    <string name="about_description">NetKosher הוא דפדפן מאובטח המזהה רשתות נטפרי ומאפשר גלישה רק דרך רשת מסוננת. האפליקציה אינה מבצעת ניטור תוכן תעבורה מוצפן.</string>
+    <string name="version_format">גרסה %1$s</string>
+
+    <!-- Privacy Policy -->
+    <string name="privacy_title">מדיניות פרטיות</string>
+    <string name="privacy_accept">אני מסכים/ה</string>
+    <string name="privacy_text">NetKosher מכבד את פרטיותך.\n\nהאפליקציה בודקת את תעודת ה-SSL/TLS של הרשת כדי לזהות אם הגלישה מתבצעת דרך נטפרי. הבדיקה נעשית על ידי בחינת נתוני התעודה (subject/issuer) בלבד, ללא פענוח או ניטור תוכן התעבורה המוצפנת.\n\nהאפליקציה אינה אוספת, מאחסנת או מעבירה מידע אישי לצד שלישי.\n\nהמשתמש יכול לבחור להפעיל זיהוי TLS מתקדם (opt-in) בהגדרות.</string>
+</resources>

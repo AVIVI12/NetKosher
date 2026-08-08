@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/blocked_background">
+
+    <ImageView
+        android:id="@+id/shieldIcon"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:src="@drawable/ic_shield_green"
+        android:contentDescription="@null"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/blockedTitle"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <TextView
+        android:id="@+id/blockedTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:layout_marginStart="@dimen/padding_xlarge"
+        android:layout_marginEnd="@dimen/padding_xlarge"
+        android:text="@string/blocked_title"
+        android:textColor="@color/blocked_text_primary"
+        android:textSize="@dimen/text_title"
+        android:textStyle="bold"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/shieldIcon"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/blockedMessage" />
+
+    <TextView
+        android:id="@+id/blockedMessage"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/padding_medium"
+        android:layout_marginStart="@dimen/padding_xlarge"
+        android:layout_marginEnd="@dimen/padding_xlarge"
+        android:text="@string/blocked_message"
+        android:textColor="@color/blocked_text_secondary"
+        android:textSize="@dimen/text_subtitle"
+        android:gravity="center"
+        android:lineSpacingExtra="4sp"
+        app:layout_constraintTop_toBottomOf="@id/blockedTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/btnRetry" />
+
+    <Button
+        android:id="@+id/btnRetry"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="@dimen/padding_xlarge"
+        android:layout_marginStart="@dimen/padding_xlarge"
+        android:layout_marginEnd="@dimen/padding_xlarge"
+        android:text="@string/blocked_retry"
+        android:textColor="@color/white"
+        android:background="@drawable/button_blocked_background"
+        android:textStyle="bold"
+        android:textSize="@dimen/text_subtitle"
+        android:minHeight="48dp"
+        app:layout_constraintTop_toBottomOf="@id/blockedMessage"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/btnChangeLanguage" />
+
+    <Button
+        android:id="@+id/btnChangeLanguage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/padding_medium"
+        android:text="@string/blocked_change_language"
+        android:textColor="@color/blocked_button_secondary"
+        android:background="@android:color/transparent"
+        android:paddingStart="@dimen/padding_large"
+        android:paddingEnd="@dimen/padding_large"
+        android:minHeight="48dp"
+        app:layout_constraintTop_toBottomOf="@id/btnRetry"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/padding_medium"
+        android:visibility="gone"
+        android:indeterminateTint="@color/success"
+        app:layout_constraintTop_toBottomOf="@id/btnRetry"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

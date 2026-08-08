@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">NetKosher</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">Welcome to NetKosher</string>
+    <string name="onboarding_welcome_subtitle">A secure browser for NetFree filtered internet</string>
+    <string name="onboarding_terms_title">Terms of Use</string>
+    <string name="onboarding_terms_text">The developer is not responsible for any spiritual or technical damage. The user is responsible for themselves and their settings.\n\nThe app detects whether browsing is through the filtered NetFree network. If not — browsing will be blocked.</string>
+    <string name="onboarding_terms_accept">I Accept</string>
+    <string name="onboarding_language_title">Language Selection</string>
+    <string name="onboarding_language_subtitle">Choose your preferred language</string>
+    <string name="onboarding_default_title">Set as Default Browser</string>
+    <string name="onboarding_default_text">For NetKosher to open links automatically, set it as the default browser in system settings.</string>
+    <string name="onboarding_default_button">Set as Default</string>
+    <string name="onboarding_done_title">All Set!</string>
+    <string name="onboarding_done_text">NetKosher is ready to use. You can start browsing securely.</string>
+
+    <!-- Navigation -->
+    <string name="next">Next</string>
+    <string name="back">Back</string>
+    <string name="finish">Finish</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Browser -->
+    <string name="url_hint">Search or address</string>
+    <string name="menu_new_tab">New Tab</string>
+    <string name="menu_history">History</string>
+    <string name="menu_downloads">Downloads</string>
+    <string name="menu_private_mode">Private Mode</string>
+    <string name="menu_desktop_mode">Desktop Mode</string>
+    <string name="menu_language">Language</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_about">About</string>
+
+    <!-- Blocked screen -->
+    <string name="blocked_title">Browsing Not Available</string>
+    <string name="blocked_message">Please connect to the filtered NetFree network</string>
+    <string name="blocked_retry">Check Again</string>
+    <string name="blocked_change_language">Change Language</string>
+    <string name="blocked_checking">Checking connection…</string>
+
+    <!-- Language settings -->
+    <string name="language_settings_title">Language Settings</string>
+    <string name="language_hebrew">Hebrew</string>
+    <string name="language_yiddish">Yiddish</string>
+    <string name="language_english">English</string>
+    <string name="language_saved">Language saved: %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_desktop_mode">Desktop Mode</string>
+    <string name="settings_private_mode">Private Browsing Mode</string>
+    <string name="settings_tls_optin">Advanced TLS Inspection Opt-in</string>
+    <string name="settings_tls_optin_desc">Enable advanced NetFree certificate detection</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_history">History</string>
+    <string name="settings_downloads">Downloads</string>
+    <string name="settings_about">About</string>
+    <string name="settings_privacy">Privacy Policy</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_clear">Clear History</string>
+    <string name="history_empty">No history</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Downloads</string>
+    <string name="downloads_empty">No downloads</string>
+    <string name="download_complete">Download complete: %1$s</string>
+    <string name="download_failed">Download failed</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_description">NetKosher is a secure browser that detects NetFree networks and only allows browsing through filtered internet. The app does not monitor encrypted traffic content.</string>
+    <string name="version_format">Version %1$s</string>
+
+    <!-- Privacy Policy -->
+    <string name="privacy_title">Privacy Policy</string>
+    <string name="privacy_accept">I Accept</string>
+    <string name="privacy_text">NetKosher respects your privacy.\n\nThe app checks the SSL/TLS certificate of the network to detect whether browsing is through NetFree. The check is done by examining certificate data (subject/issuer) only, without decrypting or monitoring encrypted traffic content.\n\nThe app does not collect, store, or transmit personal information to third parties.\n\nThe user can choose to enable advanced TLS detection (opt-in) in settings.</string>
+</resources>
