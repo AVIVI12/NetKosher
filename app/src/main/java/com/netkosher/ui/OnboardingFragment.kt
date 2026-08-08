@@ -101,7 +101,8 @@ class OnboardingFragment : Fragment() {
     private fun completeOnboarding() {
         prefs.onboardingCompleted = true
         prefs.privacyPolicyAccepted = true
-        (activity as? MainActivity)?.showBrowser()
+        // Apply language change (recreate activity) so resources are reloaded in the chosen language
+        (activity as? MainActivity)?.applyLanguageChange()
     }
 
     override fun onDestroyView() {

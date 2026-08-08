@@ -20,6 +20,15 @@
         android:minHeight="56dp">
 
         <ImageView
+            android:id="@+id/tabPreview"
+            android:layout_width="72dp"
+            android:layout_height="48dp"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            android:src="@drawable/ic_default_app" />
+
+        <ImageView
             android:id="@+id/tabFavicon"
             android:layout_width="24dp"
             android:layout_height="24dp"

@@ -13,6 +13,8 @@ import com.netkosher.data.PrefsManager
 import com.netkosher.data.TabItem
 import com.netkosher.databinding.FragmentTabsBinding
 import com.netkosher.databinding.ItemTabCardBinding
+import android.graphics.BitmapFactory
+import java.io.File
 
 class TabsFragment : Fragment() {
 
@@ -100,6 +102,24 @@ class TabsAdapter(
         val tab = tabs[position]
         holder.binding.tabTitle.text = if (tab.title.isNotBlank()) tab.title else tab.url
         holder.binding.tabUrl.text = tab.url
+
+        // Show thumbnail preview if available
+        val previewPath = tab.thumbnailPath
+        if (!previewPath.isNullOrBlank()) {
+            val f = File(previewPath)
+            if (f.exists()) {
+                val bmp = BitmapFactory.decodeFile(previewPath)
+                holder.binding.tabPreview.visibility = View.VISIBLE
+                holder.binding.tabPreview.setImageBitmap(bmp)
+                holder.binding.tabFavicon.visibility = View.GONE
+            } else {
+                holder.binding.tabPreview.visibility = View.GONE
+                holder.binding.tabFavicon.visibility = View.VISIBLE
+            }
+        } else {
+            holder.binding.tabPreview.visibility = View.GONE
+            holder.binding.tabFavicon.visibility = View.VISIBLE
+        }
 
         if (tab.id == activeTabId) {
             holder.binding.root.setCardBackgroundColor(holder.binding.root.context.getColor(R.color.primary_light))

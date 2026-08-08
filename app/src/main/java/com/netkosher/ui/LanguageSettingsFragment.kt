@@ -34,24 +34,25 @@ class LanguageSettingsFragment : Fragment() {
         }
 
         binding.radioGroup.setOnCheckedChangeListener { _, checkedId ->
-            val lang = when (checkedId) {
+            // Do not persist on change — persist on Save to avoid partial selection side effects
+        }
+
+        binding.btnBack.setOnClickListener {
+            // revert to previous screen
+            requireActivity().supportFragmentManager.popBackStack()
+        }
+
+        binding.btnSave.setOnClickListener {
+            val lang = when (binding.radioGroup.checkedRadioButtonId) {
                 R.id.rbHebrew -> LocaleManager.LANG_HEBREW
                 R.id.rbYiddish -> LocaleManager.LANG_YIDDISH
                 R.id.rbEnglish -> LocaleManager.LANG_ENGLISH
                 else -> LocaleManager.LANG_HEBREW
             }
             prefs.language = lang
-        }
-
-        binding.btnBack.setOnClickListener {
-            (activity as? MainActivity)?.applyLanguageChange()
-        }
-
-        binding.btnSave.setOnClickListener {
-            prefs.language.let { lang ->
-                val name = LocaleManager.languageNativeName(lang)
-                Toast.makeText(requireContext(), getString(R.string.language_saved, name), Toast.LENGTH_SHORT).show()
-            }
+            val name = LocaleManager.languageNativeName(lang)
+            Toast.makeText(requireContext(), getString(R.string.language_saved, name), Toast.LENGTH_SHORT).show()
+            // Apply language change immediately
             (activity as? MainActivity)?.applyLanguageChange()
         }
     }
