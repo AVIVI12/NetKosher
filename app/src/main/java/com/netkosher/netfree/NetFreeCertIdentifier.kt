@@ -31,7 +31,7 @@ object NetFreeCertIdentifier {
         "019 telzar",
         "kavnet",
         "rimon"
-    )
+    ).map { it.lowercase() }
 
     /**
      * Known NetFree server certificate subject patterns.
@@ -40,7 +40,7 @@ object NetFreeCertIdentifier {
     private val NETFREE_SERVER_PATTERNS = listOf(
         "netfree",
         "נטפרי"
-    )
+    ).map { it.lowercase() }
 
     /**
      * Check whether the certificate chain indicates a NetFree-filtered connection.
